@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SK personal favicon">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183f7a"/>
+      <stop offset="1" stop-color="#071426"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="17" y1="13" x2="48" y2="49" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8bc5ff"/>
+      <stop offset="1" stop-color="#3287f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#bg)"/>
+  <path d="M12 15c7-7 19-9 29-3" fill="none" stroke="#4d95f8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <text x="9" y="42" fill="#f7fbff" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="800" letter-spacing="-3">SK</text>
+  <circle cx="48" cy="48" r="5" fill="url(#accent)"/>
+  <circle cx="48" cy="48" r="1.6" fill="#e9f5ff"/>
+</svg>
