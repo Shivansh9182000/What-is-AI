@@ -1,91 +1,219 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A visual beginner-friendly guide explaining what artificial intelligence is, how it works, its types, uses, benefits and future.">
+  <title>What Is Artificial Intelligence (AI)? | AI Explained</title>
   <link rel="icon" type="image/svg+xml" href="favicon-sk.svg">
-  <meta name="google-site-verification" content="gTI2IgJyGt-eQPiK7gEhjtYa-rhJGjxERfI5zioL6uQ" />
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn what artificial intelligence (AI) is, how it works, its main types, everyday examples, benefits, limitations, and future.">
-  <title>What Is Artificial Intelligence (AI)? Definition, Types & Examples | AI Explained</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <style>
-    :root { --ink:#10151d; --muted:#5d6673; --line:#dfe4ea; --blue:#1769e0; --pale:#f5f8fc; --paper:#fff; }
+    :root { --ink:#101828; --navy:#071426; --blue:#1570ef; --sky:#e9f2ff; --muted:#667085; --line:#d9e2f0; --paper:#fff; --soft:#f7f9fc; }
     * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:76px; }
-    body { margin:0; color:var(--ink); background:var(--paper); font-family:Manrope,Arial,sans-serif; line-height:1.75; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.7; }
     a { color:inherit; text-decoration:none; }
-    .hero { min-height:100vh; color:#fff; position:relative; display:flex; isolation:isolate; background:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat; }
-    .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg,rgba(5,11,21,.91) 0%,rgba(8,15,27,.76) 48%,rgba(4,13,28,.57) 100%); }
-    .nav { width:min(1240px,calc(100% - 48px)); height:78px; top:0; left:50%; transform:translateX(-50%); display:flex; align-items:center; justify-content:space-between; position:absolute; z-index:2; border-bottom:1px solid rgba(255,255,255,.19); }
-    .brand { font-size:1rem; font-weight:800; letter-spacing:.06em; white-space:nowrap; }
-    .brand span { color:#69a9ff; }
-    .nav-links { display:flex; gap:22px; align-items:center; font-size:.72rem; letter-spacing:.045em; font-weight:700; }
-    .nav-links a { padding:8px 0; border-bottom:1px solid transparent; transition:color .2s,border-color .2s; }
-    .nav-links a:hover { color:#8abbff; border-color:#8abbff; }
-    .menu-note { display:none; }
-    .hero-inner { width:min(1030px,calc(100% - 48px)); margin:auto; padding:130px 0 95px; }
-    .eyebrow { color:#90c0ff; font:600 .7rem/1 "DM Mono",monospace; letter-spacing:.13em; text-transform:uppercase; display:flex; gap:10px; align-items:center; }
-    .eyebrow::before { content:""; width:28px; height:1px; background:currentColor; }
-    h1 { max-width:900px; font-size:clamp(3.1rem,7.2vw,6.9rem); line-height:.98; letter-spacing:-.075em; margin:22px 0 27px; font-weight:800; }
-    .hero-copy { max-width:640px; font-size:clamp(1rem,1.6vw,1.22rem); line-height:1.75; color:#d6e1ee; margin:0; }
-    .hero-meta { margin-top:48px; display:flex; gap:35px; font:500 .68rem/1.5 "DM Mono",monospace; color:#bfd0e3; text-transform:uppercase; letter-spacing:.08em; }
-    .scroll-cue { position:absolute; bottom:28px; right:max(24px,calc((100vw - 1240px)/2)); font:500 .62rem "DM Mono",monospace; letter-spacing:.12em; text-transform:uppercase; writing-mode:vertical-rl; color:#c7d5e6; }
-    main { background:#fff; }
-    .intro-strip { background:var(--pale); padding:60px 24px; border-bottom:1px solid var(--line); }
-    .intro-strip p { width:min(900px,100%); margin:0 auto; font:500 clamp(1.25rem,2.3vw,1.85rem)/1.55 "Source Serif 4",Georgia,serif; letter-spacing:-.018em; }
-    .article { width:min(1050px,calc(100% - 48px)); margin:0 auto; }
-    section { display:grid; grid-template-columns:220px minmax(0,1fr); gap:58px; padding:94px 0; border-bottom:1px solid var(--line); }
-    .section-label { padding-top:11px; color:var(--blue); font:600 .68rem/1 "DM Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
-    .section-label::after { content:""; display:block; width:34px; height:1px; background:#a9c8f4; margin-top:18px; }
-    h2 { font-size:clamp(2rem,4vw,3.35rem); letter-spacing:-.06em; line-height:1.05; margin:0 0 26px; }
-    h3 { font-size:1.08rem; letter-spacing:-.025em; margin:34px 0 9px; }
-    p { font-size:1rem; margin:0 0 19px; color:#3f4855; }
-    .lead { color:#202936; font:400 1.33rem/1.55 "Source Serif 4",Georgia,serif; letter-spacing:-.014em; }
-    ul { margin:23px 0; padding:0; list-style:none; }
-    li { padding:10px 0 10px 24px; color:#424c59; position:relative; border-bottom:1px solid #edf0f3; }
-    li::before { content:"→"; color:var(--blue); position:absolute; left:0; font-weight:700; }
-    blockquote { margin:34px 0; padding:4px 0 4px 25px; border-left:3px solid var(--blue); color:#202a37; font:500 1.28rem/1.5 "Source Serif 4",Georgia,serif; }
-    .pull-quote { color:var(--blue); font:600 .72rem "DM Mono",monospace; text-transform:uppercase; letter-spacing:.08em; }
-    .faq { border-bottom:none; }
-    .faq-item { padding:21px 0; border-top:1px solid var(--line); }
-    .faq-item h3 { margin:0 0 8px; }
-    .faq-item p { margin:0; }
-    footer { background:#0d1522; color:#dae3ee; padding:58px 24px 28px; }
-    .footer-inner { width:min(1240px,100%); margin:auto; }
-    .footer-top { display:flex; justify-content:space-between; gap:50px; padding-bottom:50px; }
-    .footer-description { max-width:390px; color:#aebdcd; font-size:.9rem; }
-    .footer-nav { display:flex; flex-wrap:wrap; gap:13px 28px; align-content:flex-start; color:#cfdae7; font-size:.78rem; font-weight:700; }
-    .footer-nav a:hover { color:#74aeff; }
-    .socials { display:flex; gap:10px; }
-    .socials a { border:1px solid #405065; border-radius:50%; width:34px; height:34px; display:grid; place-items:center; font:700 .72rem/1 Manrope; transition:.2s; }
-    .socials a:hover { background:#1769e0; border-color:#1769e0; transform:translateY(-2px); }
-    .footer-bottom { border-top:1px solid #283648; padding-top:22px; display:flex; justify-content:space-between; gap:20px; font:500 .67rem "DM Mono",monospace; text-transform:uppercase; letter-spacing:.05em; color:#8191a4; }
-    @media (max-width:980px) { .nav-links { gap:13px; font-size:.63rem; } section { grid-template-columns:150px minmax(0,1fr); gap:38px; } }
-    @media (max-width:720px) { .nav { width:calc(100% - 32px); height:65px; } .nav-links { display:none; } .menu-note { display:block; color:#bcd8fb; font:600 .65rem "DM Mono",monospace; letter-spacing:.08em; } .hero-inner,.article { width:calc(100% - 40px); } .hero-inner { padding-top:105px; } .hero-meta { gap:16px; flex-wrap:wrap; } .scroll-cue { display:none; } .intro-strip { padding:44px 20px; } section { display:block; padding:62px 0; } .section-label { margin-bottom:20px; } .section-label::after { display:inline-block; margin:0 0 3px 13px; } p { font-size:.96rem; } .footer-top,.footer-bottom { display:block; } .footer-nav { margin:30px 0; } .socials { margin-top:28px; } .footer-bottom p { margin:9px 0; } }
+    .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:#175cd3; font-weight:800; font-size:.76rem; text-transform:uppercase; letter-spacing:.13em; }
+    .eyebrow::before { content:""; width:26px; height:2px; background:currentColor; }
+    h1,h2,h3,p { margin-top:0; }
+    h2 { font-size:clamp(2rem, 4vw, 3.15rem); line-height:1.12; letter-spacing:-.045em; margin-bottom:20px; }
+    h3 { font-size:1.12rem; line-height:1.3; margin-bottom:8px; }
+    p { color:#475467; }
+    .lead { font-size:1.14rem; max-width:720px; }
+
+    .hero { min-height:760px; color:white; position:relative; isolation:isolate; display:flex; flex-direction:column; background:linear-gradient(100deg,rgba(2,10,27,.97) 2%,rgba(5,20,49,.88) 48%,rgba(3,18,39,.55)), url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=2200&q=88') center/cover; }
+    .hero::after { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at 76% 55%, rgba(44,135,255,.28), transparent 28%); }
+    nav { display:flex; align-items:center; justify-content:space-between; height:82px; border-bottom:1px solid rgba(255,255,255,.14); }
+    .brand { font-size:1.12rem; font-weight:850; letter-spacing:-.04em; }
+    .brand span { color:#87b9ff; }
+    .links { display:flex; gap:25px; color:#dce8fb; font-size:.86rem; font-weight:650; }
+    .links a { padding:8px 0; border-bottom:2px solid transparent; transition:.2s; }
+    .links a:hover { color:#fff; border-color:#84b9ff; }
+    .hero-content { flex:1; display:grid; align-content:center; padding:72px 0 110px; max-width:780px; }
+    .hero .eyebrow { color:#a9cbff; }
+    h1 { font-size:clamp(3rem, 7vw, 6.1rem); line-height:.98; letter-spacing:-.07em; margin:18px 0 25px; }
+    .hero p { color:#dbe7fb; max-width:655px; font-size:clamp(1.04rem,2vw,1.25rem); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; }
+    .button { display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:5px; font-weight:800; transition:transform .2s, background .2s; }
+    .button:hover { transform:translateY(-2px); }
+    .button.primary { background:#fff; color:#12336c; }
+    .button.ghost { border:1px solid rgba(255,255,255,.45); color:white; }
+    .scroll-note { display:flex; align-items:center; gap:10px; font-size:.8rem; color:#c6d9f8; }
+    .scroll-note::before { content:"↓"; width:29px; height:29px; border:1px solid rgba(255,255,255,.5); border-radius:50%; display:grid; place-items:center; }
+
+    .intro { padding:110px 0; }
+    .intro-grid { display:grid; grid-template-columns:1.06fr .94fr; gap:76px; align-items:center; }
+    .big-quote { border-left:4px solid var(--blue); padding:4px 0 4px 24px; font-size:clamp(1.35rem,2.7vw,2rem); line-height:1.35; font-weight:720; letter-spacing:-.03em; }
+    .brain-visual { position:relative; min-height:410px; overflow:hidden; background:#061b3b; border-radius:18px; display:grid; place-items:center; box-shadow:0 26px 60px rgba(10,45,95,.18); }
+    .brain-visual::before,.brain-visual::after { content:""; position:absolute; border-radius:50%; border:1px solid rgba(152,204,255,.35); }
+    .brain-visual::before { width:340px; height:340px; }
+    .brain-visual::after { width:500px; height:500px; }
+    .brain { position:relative; z-index:2; width:185px; height:145px; border-radius:52% 48% 46% 50%; background:radial-gradient(circle at 40% 34%,#e5f6ff 0 5%,#46b4ff 13%,#2779ff 31%,#1436a8 69%); filter:drop-shadow(0 0 22px #4ca9ff); }
+    .brain span { position:absolute; height:2px; background:#bfeaff; transform-origin:left; box-shadow:0 0 8px #6cc6ff; }
+    .brain span::after { content:""; position:absolute; right:-5px; top:-4px; height:9px; width:9px; border-radius:50%; background:#e4f9ff; }
+    .brain span:nth-child(1){ width:102px; left:22px; top:46px; transform:rotate(-30deg)} .brain span:nth-child(2){width:125px; left:51px; top:77px; transform:rotate(18deg)} .brain span:nth-child(3){width:85px; left:93px; top:32px; transform:rotate(90deg)} .brain span:nth-child(4){width:90px; left:17px; top:104px; transform:rotate(44deg)}
+    .visual-label { position:absolute; z-index:3; color:#dceeff; font-weight:750; letter-spacing:.08em; font-size:.72rem; text-transform:uppercase; }
+    .v1{top:41px;left:35px}.v2{right:28px;bottom:38px}
+
+    .section { padding:100px 0; border-top:1px solid #e9eef5; }
+    .section.tint { background:var(--soft); }
+    .learn-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; align-items:start; }
+    .process { counter-reset:step; }
+    .process-item { position:relative; padding:0 0 32px 72px; }
+    .process-item::before { counter-increment:step; content:"0" counter(step); position:absolute; left:0; top:-3px; color:#186fe8; font-weight:900; font-size:1.45rem; }
+    .process-item:not(:last-child)::after { content:""; position:absolute; left:17px; top:32px; height:calc(100% - 20px); border-left:1px dashed #98b6e5; }
+    .data-flow { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:10px; padding:26px; color:white; background:var(--navy); border-radius:14px; }
+    .flow-unit { min-height:152px; padding:18px; border:1px solid rgba(255,255,255,.17); background:rgba(255,255,255,.06); }
+    .flow-icon { display:block; color:#9cc8ff; font-size:1.6rem; margin-bottom:10px; }
+    .flow-unit strong { display:block; font-size:.9rem; }
+    .flow-unit small { display:block; margin-top:5px; color:#c5d7f2; line-height:1.45; }
+    .arrow { color:#82b7ff; font-size:1.5rem; }
+
+    .timeline { margin-top:54px; padding-left:28px; border-left:2px solid #b4d4ff; }
+    .moment { position:relative; padding:0 0 35px 26px; }
+    .moment::before { content:""; position:absolute; width:13px; height:13px; left:-36px; top:7px; background:#1474ed; border:4px solid #e4f1ff; border-radius:50%; }
+    .moment time { font-weight:850; color:#155fc6; font-size:.82rem; letter-spacing:.08em; }
+    .moment p { margin-bottom:0; }
+
+    .uses { display:grid; grid-template-columns:repeat(3, 1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); margin-top:48px; }
+    .use { min-height:225px; padding:29px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:#fff; transition:background .2s, transform .2s; }
+    .use:hover { background:#eff6ff; transform:translateY(-3px); }
+    .use-icon { width:43px; height:43px; display:grid; place-items:center; color:#115bbd; background:#dbeafe; border-radius:50%; font-size:1.3rem; margin-bottom:20px; }
+    .use p { font-size:.9rem; line-height:1.6; margin:0; }
+
+    .video-layout { display:grid; grid-template-columns:1.1fr .9fr; gap:65px; align-items:center; }
+    .video { aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0b1d38; box-shadow:0 20px 50px rgba(25,65,116,.18); }
+    iframe { width:100%; height:100%; border:0; }
+    .checklist { list-style:none; padding:0; margin:25px 0 0; }
+    .checklist li { padding:11px 0 11px 34px; border-bottom:1px solid #e6ecf4; position:relative; color:#475467; }
+    .checklist li::before { content:"✓"; position:absolute; left:3px; color:#1269da; font-weight:900; }
+    .types { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:45px; }
+    .type { padding:10px 27px 12px; border-left:1px solid var(--line); }
+    .type:first-child { border-left:0; padding-left:0; }
+    .type .number { color:#9bbce9; font-size:.8rem; font-weight:900; letter-spacing:.12em; }
+    .type p { font-size:.91rem; }
+    .callout { margin-top:48px; display:flex; gap:28px; align-items:center; padding:31px 35px; background:#0b2a59; color:white; border-radius:12px; }
+    .callout-mark { font-size:3.2rem; color:#8cc3ff; font-family:Georgia, serif; line-height:1; }
+    .callout p { color:#d9e8ff; margin:0; font-size:1.05rem; }
+    .faq { margin-top:45px; border-top:1px solid var(--line); }
+    details { border-bottom:1px solid var(--line); padding:20px 0; }
+    summary { cursor:pointer; font-weight:770; list-style:none; display:flex; justify-content:space-between; gap:20px; }
+    summary::after { content:"+"; color:#1269da; font-size:1.35rem; line-height:1; }
+    details[open] summary::after { content:"–"; }
+    details p { max-width:820px; padding-top:12px; margin-bottom:0; }
+    .end { padding:115px 0; text-align:center; background:linear-gradient(135deg,#07172e,#10458e); color:white; }
+    .end h2 { max-width:720px; margin:18px auto; }
+    .end p { color:#d6e6ff; margin:0 auto 25px; max-width:640px; }
+    footer { background:#050e1c; color:#c3d0e3; padding:40px 0; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; align-items:center; font-size:.86rem; }
+    .social { display:flex; gap:17px; }
+    .social a:hover { color:white; }
+
+    @media (max-width:850px) { .links { display:none; } .hero { min-height:680px; } .intro-grid,.learn-grid,.video-layout { grid-template-columns:1fr; gap:42px; } .brain-visual { min-height:320px; } .uses { grid-template-columns:repeat(2,1fr); } .types { grid-template-columns:1fr; gap:20px; } .type,.type:first-child { border-left:0; border-top:1px solid var(--line); padding:22px 0 0; } .type:first-child { border-top:0; padding-top:0; } }
+    @media (max-width:560px) { .wrap { width:min(100% - 30px, 1120px); } nav { height:70px; } .hero-content { padding:62px 0; } h1 { font-size:3.25rem; } .intro,.section { padding:73px 0; } .data-flow { grid-template-columns:1fr; gap:14px; } .arrow { transform:rotate(90deg); text-align:center; } .uses { grid-template-columns:1fr; } .use { min-height:auto; } .callout { padding:28px 23px; align-items:flex-start; } .footer-row { flex-direction:column; text-align:center; } }
   </style>
 </head>
 <body>
   <header class="hero" id="home">
-    <nav class="nav" aria-label="Main navigation"><a href="#home" class="brand">AI<span>/</span>EXPLAINED</a><div class="nav-links"><a href="#home">Home</a><a href="#about">About AI</a><a href="#types">Types</a><a href="#applications">Applications</a><a href="#advantages">Advantages</a><a href="#future">Future</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span class="menu-note">SCROLL TO EXPLORE ↓</span></nav>
-    <div class="hero-inner"><div class="eyebrow">A field guide to intelligence</div><h1>What Is Artificial Intelligence (AI)?</h1><p class="hero-copy">Artificial intelligence is reshaping the tools, systems, and decisions that define modern life. This is a clear, human-centered introduction to how it works—and what comes next.</p><div class="hero-meta"><span>10 minute read</span><span>Technology primer</span><span>Updated 2026</span></div></div><span class="scroll-cue">Scroll to read</span>
+    <nav class="wrap" aria-label="Primary navigation">
+      <a class="brand" href="#home">AI <span>/</span> Explained</a>
+      <div class="links"><a href="#what-is-ai">About AI</a><a href="#how-it-works">How it works</a><a href="#uses">Real life</a><a href="#future">Future</a><a href="#faq">FAQ</a></div>
+    </nav>
+    <div class="wrap hero-content">
+      <span class="eyebrow">A visual guide for curious minds</span>
+      <h1>What is Artificial Intelligence?</h1>
+      <p>Artificial intelligence is not magic. It is technology that helps computers learn patterns, make useful predictions, and solve problems—often using examples from the real world.</p>
+      <div class="hero-actions"><a class="button primary" href="#what-is-ai">Start learning <span>↓</span></a><a class="button ghost" href="#watch">Watch the video <span>▶</span></a></div>
+    </div>
+    <div class="wrap scroll-note">Scroll to explore AI, one clear idea at a time</div>
   </header>
+
   <main>
-    <div class="intro-strip"><p>Artificial intelligence is not a single machine or a distant idea. It is a broad set of methods that enable computers to recognize patterns, make predictions, understand language, and assist people with increasingly complex work.</p></div>
-    <article class="article">
-      <section id="about"><aside class="section-label">01 — Foundation</aside><div><h2>Introduction to AI</h2><p class="lead">Artificial intelligence, or AI, describes computer systems designed to perform tasks that normally require aspects of human intelligence.</p><p>Those tasks include learning from experience, spotting patterns in images, understanding spoken or written language, planning a route, and recommending an action. Unlike a conventional program that follows a fixed sequence of instructions, many AI systems infer useful rules from examples. A model trained on thousands of labelled photographs, for instance, learns visual relationships that help it identify a new photograph.</p><p>AI is already woven into ordinary experiences: search engines rank answers, map apps estimate traffic, email filters flag suspicious messages, and translation tools bridge languages. The technology does not necessarily think or feel as people do. In most practical settings, it is a specialized tool optimized for a bounded purpose and evaluated by how reliably it performs that purpose.</p><blockquote>“The important question is not whether machines can think, but whether they can help people think better.”</blockquote><p>Understanding AI begins with this distinction: it is a capability that can be embedded in products and processes, not a single product in itself. Its value comes from pairing computational pattern recognition with human goals, judgment, and responsibility.</p></div></section>
-      <section id="history"><aside class="section-label">02 — Origins</aside><div><h2>History of AI</h2><p class="lead">AI emerged from a long-running question: can reasoning be represented in a form that a machine can carry out?</p><p>The field was formally named at the Dartmouth research workshop in 1956, when a small group of researchers proposed that learning and intelligence might be described precisely enough for machines to simulate. Early programs solved puzzles and played simple games, fueling high expectations. Progress soon proved harder than expected: real-world language, perception, and common sense contain ambiguity and variation that are difficult to capture as hand-written rules.</p><p>Periods of reduced funding and optimism—often called AI winters—followed. Yet important work continued in statistics, neural networks, data storage, and computing hardware. In the 1990s and 2000s, machine learning moved attention away from encoding every rule toward learning patterns from data. The rise of the web supplied immense datasets, while graphics processors made large-scale model training practical.</p><p>Deep learning breakthroughs in vision, speech, and language accelerated public awareness in the 2010s. More recently, generative models have made AI a direct creative and conversational interface. The story is therefore not one sudden invention, but decades of experiments, setbacks, and compounding advances.</p></div></section>
-      <section id="how-it-works"><aside class="section-label">03 — Methods</aside><div><h2>How AI Works</h2><p class="lead">At its core, an AI system turns information into a mathematical representation, then uses that representation to produce a useful output.</p><p>Training begins with data: text, measurements, images, audio, transactions, or other observations relevant to a problem. In supervised learning, examples include desired answers—such as past transactions marked fraudulent or legitimate. An algorithm adjusts internal parameters so its predictions become progressively closer to those answers. This iterative process is called optimization.</p><p>Once trained, the model is evaluated on fresh data. Good performance requires more than a high score in a lab: teams examine error patterns, test unusual cases, and monitor the system after deployment. The model may then be integrated with databases, workflows, interfaces, and human review to solve a practical task.</p><h3>A typical AI workflow</h3><ul><li>Define a focused question and a meaningful measure of success.</li><li>Collect, clean, and responsibly govern representative data.</li><li>Train and test a model, then inspect its limitations.</li><li>Deploy with safeguards, feedback loops, and accountable ownership.</li></ul><p>Modern generative AI follows the same broad cycle, though its models are trained on immense collections of content to predict the next token, image component, or sound element. Its outputs can be strikingly fluent, but still require verification and context.</p></div></section>
-      <section id="types"><aside class="section-label">04 — Spectrum</aside><div><h2>Types of AI</h2><p class="lead">AI is often grouped by what it can do and by the techniques it uses; both views are useful.</p><p>Narrow AI, also called weak AI, is built for a particular capability: detecting defects on a production line, suggesting a song, or transcribing a meeting. Nearly every deployed AI system belongs in this category. It can be highly capable within its trained domain yet has no general understanding outside it.</p><p>Artificial general intelligence, or AGI, is a hypothetical system that could flexibly learn and reason across the wide range of tasks humans handle. It remains a subject of research and debate, rather than a current product category. Some discussions also imagine superintelligence, a concept describing capability beyond human level across many domains.</p><h3>Common technical approaches</h3><ul><li><strong>Machine learning:</strong> models that find patterns in examples.</li><li><strong>Deep learning:</strong> multi-layer neural networks suited to complex data.</li><li><strong>Natural language processing:</strong> systems that work with human language.</li><li><strong>Computer vision:</strong> systems that interpret images and video.</li></ul><p>These categories frequently overlap. A voice assistant, for example, may combine speech recognition, language models, search, recommendation, and rules designed by people.</p></div></section>
-      <section id="applications"><aside class="section-label">05 — In practice</aside><div><h2>Applications of AI</h2><p class="lead">AI’s practical reach is broad because pattern-based decisions appear in almost every industry.</p><p>In healthcare, it can help clinicians prioritize scans, summarize records, identify candidates for clinical trials, and accelerate the search for new molecules. In finance, it supports fraud detection, risk analysis, customer service, and document processing. Manufacturers use computer vision to inspect products and predictive models to schedule maintenance before equipment fails.</p><p>Education platforms can adapt practice material to a learner’s progress, while accessibility tools generate captions, describe visual content, and support communication. In science, AI models help researchers analyze immense datasets from climate observations, telescopes, and laboratories. Media organizations use it for transcription, archive discovery, and production assistance.</p><p>Each application has a different risk profile. A typo suggestion is easy to reverse; a medical or credit recommendation may materially affect someone’s life. The most effective deployments are usually not fully automated replacements for people. They are carefully designed systems that surface information, reduce repetitive work, and leave consequential decisions with qualified humans.</p><blockquote>Good AI application design starts with a real problem, not with a model looking for a purpose.</blockquote></div></section>
-      <section id="advantages"><aside class="section-label">06 — Value</aside><div><h2>Advantages of AI</h2><p class="lead">When applied thoughtfully, AI can extend human capacity by making complex information more usable and routine work more efficient.</p><p>One major advantage is scale. A well-designed model can review a large number of images, documents, or signals quickly and consistently, allowing specialists to focus attention where it matters most. AI can also discover subtle relationships in high-dimensional data—patterns that may be difficult to see through manual analysis alone.</p><p>Speed and availability matter too. AI-powered tools can provide immediate draft translations, answers, classifications, or scheduling suggestions around the clock. Personalization makes these systems relevant to individual preferences or circumstances, from adaptive learning plans to more accessible digital interfaces.</p><h3>Potential gains, when the context is right</h3><ul><li>Faster analysis of large, repetitive, or changing datasets.</li><li>More consistent handling of clearly defined routine tasks.</li><li>Earlier signals for maintenance, safety, and operational risk.</li><li>New creative and research tools that broaden access to expertise.</li></ul><p>These benefits are not automatic. They depend on sound data, clear objectives, inclusive design, and people who know when to question a model’s recommendation. AI is strongest as part of a complete system, not as a substitute for accountability.</p></div></section>
-      <section id="challenges"><aside class="section-label">07 — Responsibility</aside><div><h2>Challenges and Limitations</h2><p class="lead">AI can be useful without being infallible. Its limitations are as important to understand as its capabilities.</p><p>Models learn from data, and data reflects the world in which it was collected—including gaps, errors, and historical inequities. If the training data is unrepresentative, a model can perform poorly for certain communities or situations. This makes data quality, fairness testing, and independent review essential, especially in high-impact uses.</p><p>Generative systems can also create confident but incorrect content, a problem sometimes called hallucination. They do not possess a built-in guarantee of truth; they generate outputs based on learned patterns. Privacy, security, intellectual-property concerns, and the environmental cost of large-scale computing require similar attention.</p><p>Finally, some models are difficult to interpret. A useful prediction without an understandable rationale may not be appropriate for an important decision. Organizations should establish governance before deployment: identify the owner of the system, document its purpose and limits, protect data, provide a path to human escalation, and monitor outcomes over time.</p><blockquote>Trustworthy AI is not a feature added at the end. It is a discipline built into the entire lifecycle.</blockquote></div></section>
-      <section id="future"><aside class="section-label">08 — Ahead</aside><div><h2>Future of AI</h2><p class="lead">The future of AI will be shaped as much by human choices as by technical breakthroughs.</p><p>Models are becoming more capable across text, images, audio, video, and structured data. This multimodal direction may create more natural tools for research, design, software development, and customer support. At the same time, smaller and more efficient models could bring useful intelligence closer to devices, improving responsiveness and reducing the need to share sensitive information.</p><p>The workplace will likely evolve through task redesign rather than simple replacement. Some tasks will be automated, many will be augmented, and new roles will emerge around evaluation, oversight, data stewardship, and AI-enabled service design. Education will need to emphasize judgment, domain knowledge, creativity, and the ability to work critically with machine-generated material.</p><p>Policy and public participation will be equally significant. Shared standards for safety, transparency, privacy, competition, and access can help direct AI toward broad public benefit. The most promising future is not one where people hand over agency, but one where intelligent tools make people more capable of solving meaningful problems together.</p></div></section>
-      <section id="faq" class="faq"><aside class="section-label">09 — Clarity</aside><div><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>Is AI the same as machine learning?</h3><p>No. AI is the broad field of making machines perform intelligent-seeming tasks. Machine learning is one important approach within AI, where systems learn patterns from data instead of relying only on explicit rules.</p></div><div class="faq-item"><h3>Can AI think like a human?</h3><p>Today’s AI can perform impressive specialized tasks, but it does not have human consciousness, lived experience, or a general understanding of the world. Its apparent fluency should not be mistaken for human-like awareness.</p></div><div class="faq-item"><h3>Will AI take every job?</h3><p>AI is more likely to change tasks within jobs than eliminate all jobs. Outcomes depend on how organizations adopt it, how work is redesigned, and whether people are supported with training and protections.</p></div><div class="faq-item"><h3>How can I use AI responsibly?</h3><p>Understand a tool’s limits, avoid sharing sensitive information without approval, verify important outputs, name when AI was used where relevant, and keep a qualified person responsible for consequential decisions.</p></div></div></section>
-      <section id="conclusion"><aside class="section-label">10 — Takeaway</aside><div><h2>Conclusion</h2><p class="lead">Artificial intelligence is a powerful set of tools for finding patterns, generating possibilities, and supporting decisions—yet it is ultimately guided by human intent.</p><p>Its progress has opened remarkable opportunities in medicine, science, accessibility, productivity, and creative work. It has also made questions of fairness, accuracy, privacy, safety, and power impossible to ignore. The right response is neither blind enthusiasm nor blanket rejection. It is informed participation.</p><p>For individuals, that means developing AI literacy: knowing what a system is designed to do, where its information comes from, what may go wrong, and when a human should take the lead. For organizations, it means building useful systems that are transparent, tested, secure, and accountable to the people they affect.</p><p>AI will continue to change quickly. A clear understanding of its foundations allows us to evaluate those changes with confidence—and to insist that the technology serves human dignity, curiosity, and shared progress.</p></div></section>
-    </article>
+    <section class="intro" id="what-is-ai">
+      <div class="wrap intro-grid">
+        <div>
+          <span class="eyebrow">01 — The simple answer</span>
+          <h2>AI helps machines notice patterns and make decisions.</h2>
+          <p class="lead">Think about how you learn to recognise a cat: after seeing many cats, you start to spot their ears, whiskers, and shape. An AI system can learn from many examples too—except it uses data and maths.</p>
+          <p class="big-quote">“AI is a tool. The important question is how people choose to use it.”</p>
+        </div>
+        <div class="brain-visual" role="img" aria-label="An abstract glowing AI brain connected by lines">
+          <span class="visual-label v1">Patterns</span><div class="brain"><span></span><span></span><span></span><span></span></div><span class="visual-label v2">Learning</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="how-it-works">
+      <div class="wrap learn-grid">
+        <div>
+          <span class="eyebrow">02 — How it works</span>
+          <h2>From examples to useful answers.</h2>
+          <p class="lead">Most AI does not “think” like a person. It looks for relationships in information, then uses those relationships to give an answer, suggestion, or prediction.</p>
+          <div class="process">
+            <div class="process-item"><h3>Collect examples</h3><p>Photos, words, sounds, numbers, or sensor readings give the system something to learn from.</p></div>
+            <div class="process-item"><h3>Train a model</h3><p>During training, the model adjusts itself to become better at finding patterns in those examples.</p></div>
+            <div class="process-item"><h3>Use what it learned</h3><p>When it sees new information, it can make a prediction—such as “this email looks like spam.”</p></div>
+          </div>
+        </div>
+        <div class="data-flow" aria-label="Diagram showing data becoming a model and then a prediction">
+          <div class="flow-unit"><span class="flow-icon">▦</span><strong>1. Data</strong><small>Examples: photos, text, voice, numbers</small></div><span class="arrow">→</span><div class="flow-unit"><span class="flow-icon">◌</span><strong>2. Model</strong><small>Finds patterns by using algorithms</small></div><span class="arrow">→</span><div class="flow-unit"><span class="flow-icon">✦</span><strong>3. Result</strong><small>A helpful prediction, answer, or action</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="wrap">
+        <span class="eyebrow">03 — A short history</span>
+        <h2>AI has been growing for decades.</h2>
+        <p class="lead">The ideas behind AI are older than smartphones or social media. What changed recently is the amount of data, computer power, and research available to make AI more useful in daily life.</p>
+        <div class="timeline">
+          <div class="moment"><time>1950s</time><h3>The big question begins</h3><p>Researchers start asking whether machines could perform tasks that appear intelligent.</p></div>
+          <div class="moment"><time>1990s–2000s</time><h3>Learning from data improves</h3><p>Machine learning becomes more practical as computers become faster and more digital information is created.</p></div>
+          <div class="moment"><time>2010s</time><h3>Deep learning makes a leap</h3><p>Systems become much better at recognising images, speech, and language.</p></div>
+          <div class="moment"><time>Today</time><h3>AI becomes a daily tool</h3><p>It helps with translation, discovery, creativity, accessibility, medicine, and many other tasks.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" id="uses">
+      <div class="wrap">
+        <span class="eyebrow">04 — AI around you</span>
+        <h2>You have probably used AI today.</h2>
+        <p class="lead">AI is often working quietly in the background. These tools can be helpful, but they still need people to check important decisions.</p>
+        <div class="uses">
+          <article class="use"><div class="use-icon">⌕</div><h3>Search and discovery</h3><p>Search engines use AI to understand what a question may mean and show useful results.</p></article>
+          <article class="use"><div class="use-icon">◎</div><h3>Maps and travel</h3><p>Map apps predict traffic, suggest routes, and estimate when you may arrive.</p></article>
+          <article class="use"><div class="use-icon">♫</div><h3>Music and video</h3><p>Recommendations can help you discover a song, show, or creator you might enjoy.</p></article>
+          <article class="use"><div class="use-icon">✉</div><h3>Safer inboxes</h3><p>Spam filters look for signs that a message may be unwanted or suspicious.</p></article>
+          <article class="use"><div class="use-icon">◉</div><h3>Health and science</h3><p>Researchers can use AI to inspect images and data, while experts make the final judgement.</p></article>
+          <article class="use"><div class="use-icon">▣</div><h3>Accessibility</h3><p>Captions, speech-to-text, and translation can make digital content easier to use.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="watch">
+      <div class="wrap video-layout">
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aircAruvnKk" title="A visual introduction to neural networks by 3Blue1Brown" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div><span class="eyebrow">05 — Watch & learn</span><h2>See an AI idea in motion.</h2><p class="lead">This short visual lesson explains one of the ideas behind modern AI: neural networks. You do not need to understand every detail—focus first on the big picture.</p><ul class="checklist"><li>Watch once for the main idea.</li><li>Pause when you hear a new word.</li><li>Come back to the page and connect it to the data → model → result diagram.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section tint" id="types">
+      <div class="wrap"><span class="eyebrow">06 — Types of AI</span><h2>Different AI tools do different jobs.</h2><p class="lead">“AI” is a big umbrella term. Here are three useful ways to understand it.</p><div class="types"><article class="type"><span class="number">01</span><h3>Narrow AI</h3><p>Designed for a specific task, such as translating language, recognising a face, or recommending a video. Nearly all AI we use today is narrow AI.</p></article><article class="type"><span class="number">02</span><h3>Generative AI</h3><p>Creates new content such as words, pictures, music, or code based on patterns learned from lots of examples.</p></article><article class="type"><span class="number">03</span><h3>Machine learning</h3><p>A method that lets a system improve at a task by learning from data rather than following every rule written by a person.</p></article></div></div>
+    </section>
+
+    <section class="section" id="future">
+      <div class="wrap"><span class="eyebrow">07 — Benefits, limits & future</span><h2>The best future for AI includes people.</h2><p class="lead">AI can save time, help people find patterns in huge amounts of information, and open new creative possibilities. It also has limits: it can make mistakes, repeat unfair patterns found in data, or sound confident when it is wrong.</p><div class="callout"><div class="callout-mark">“</div><p>Use AI with curiosity and care. Check important facts, protect personal information, and remember that people are responsible for how technology is used.</p></div></div>
+    </section>
+
+    <section class="section tint" id="faq">
+      <div class="wrap"><span class="eyebrow">08 — Quick questions</span><h2>Frequently asked questions.</h2><div class="faq"><details><summary>Is AI the same as a robot?</summary><p>No. A robot is a physical machine. AI is software that can be used inside a robot, a phone app, a website, or many other tools.</p></details><details><summary>Can AI replace human thinking?</summary><p>AI can help with particular tasks, but people provide goals, values, context, creativity, and responsibility. It is best used as a tool to support people.</p></details><details><summary>Can AI make mistakes?</summary><p>Yes. AI can misunderstand a question, use incomplete patterns, or give an incorrect answer. Always double-check important information with reliable sources.</p></details><details><summary>How can a student learn about AI?</summary><p>Start by asking questions, trying beginner-safe tools with adult guidance, learning basic digital skills, and practising how to check whether information is trustworthy.</p></details></div></div>
+    </section>
+
+    <section class="end" id="contact"><div class="wrap"><span class="eyebrow">Keep exploring</span><h2>AI is a powerful idea—and you can understand it.</h2><p>Start with curiosity. Ask good questions. Learn how the technology works. Then use it responsibly to make something useful.</p><a class="button primary" href="#home">Back to the top ↑</a></div></section>
   </main>
-  <footer id="contact"><div class="footer-inner"><div class="footer-top"><div><a href="#home" class="brand">AI<span>/</span>EXPLAINED</a><p class="footer-description">A practical, people-first guide to the technologies shaping tomorrow.</p><div class="socials" aria-label="Social links"><a href="#contact" aria-label="LinkedIn">in</a><a href="#contact" aria-label="X">X</a><a href="#contact" aria-label="YouTube">▶</a></div></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#about">About AI</a><a href="#types">Types</a><a href="#applications">Applications</a><a href="#advantages">Advantages</a><a href="#future">Future</a><a href="#faq">FAQ</a><a href="mailto:hello@aiexplained.example">Contact</a></nav></div><div class="footer-bottom"><p>© 2026 AI / Explained. All rights reserved.</p><p>Built for curious minds.</p></div></div></footer>
+  <footer><div class="wrap footer-row"><div>© 2026 AI Explained. Built for curious learners.</div><div class="social"><a href="#home" aria-label="Home">Home</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></div></footer>
 </body>
 </html>
