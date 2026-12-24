@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A visual beginner-friendly guide explaining what artificial intelligence is, how it works, its types, uses, benefits and future.">
+  <meta property="og:title" content="What Is Artificial Intelligence (AI)? | AI Explained">
+  <meta property="og:description" content="A visual beginner-friendly guide to what AI is, how it works, and where you use it every day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shivansh9182000.github.io/What-is-AI/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85">
+  <meta name="twitter:card" content="summary_large_image">
   <title>What Is Artificial Intelligence (AI)? | AI Explained</title>
   <link rel="icon" type="image/svg+xml" href="favicon-sk.svg">
   <link rel="preconnect" href="https://images.unsplash.com">
@@ -110,12 +116,45 @@
     .footer-row { display:flex; justify-content:space-between; gap:20px; align-items:center; font-size:.86rem; }
     .social { display:flex; gap:17px; }
     .social a:hover { color:white; }
+    .progress { position:fixed; z-index:30; top:0; left:0; height:3px; width:0; background:#57a4ff; box-shadow:0 0 10px #57a4ff; }
+    .concept-map { margin-top:45px; display:flex; align-items:stretch; gap:0; overflow:auto; padding-bottom:8px; }
+    .concept { min-width:185px; flex:1; padding:25px 24px; border:1px solid var(--line); background:#fff; }
+    .concept:not(:first-child) { border-left:0; }
+    .concept strong { display:block; color:#123b78; font-size:1.05rem; }
+    .concept small { color:var(--muted); display:block; margin-top:8px; line-height:1.5; }
+    .concept-arrow { align-self:center; color:#2679e6; margin:0 -10px; z-index:2; width:21px; height:21px; display:grid; place-items:center; border-radius:50%; background:#edf5ff; }
+    .simulator { margin-top:50px; padding:32px; border:1px solid #bed8fb; background:#f7fbff; }
+    .simulator-head { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:23px; }
+    .scenario-buttons { display:flex; flex-wrap:wrap; gap:9px; }
+    .scenario { border:1px solid #b9cce6; background:white; color:#174479; padding:9px 12px; font:700 .78rem inherit; cursor:pointer; }
+    .scenario:hover,.scenario.active { background:#1669d6; color:#fff; border-color:#1669d6; }
+    .simulation { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:14px; align-items:stretch; }
+    .sim-box { padding:21px; background:#fff; border-top:3px solid #2d7fe9; }
+    .sim-box b { display:block; color:#174479; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:9px; }
+    .sim-box p { margin:0; color:#475467; font-size:.92rem; }
+    .sim-arrow { align-self:center; color:#176bcf; font-size:1.5rem; }
+    .try-grid,.resource-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:42px; }
+    .prompt,.resource { border-top:2px solid #2d7fe9; padding:23px; background:#fff; box-shadow:0 9px 28px rgba(31,76,135,.06); }
+    .prompt code { display:block; white-space:normal; margin-top:12px; padding:13px; background:#eef6ff; color:#174479; font:500 .85rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .copy-button { margin-top:12px; background:transparent; border:0; color:#176bcf; font:800 .78rem inherit; cursor:pointer; padding:0; }
+    .resource { border-color:#d6e0ef; transition:transform .2s, border-color .2s; }
+    .resource:hover { transform:translateY(-3px); border-color:#2d7fe9; }
+    .resource span { color:#176bcf; font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .quiz { margin-top:42px; max-width:790px; }
+    .question { background:#fff; padding:26px; border:1px solid var(--line); }
+    .answers { display:grid; gap:10px; margin-top:18px; }
+    .answer { text-align:left; background:#fff; border:1px solid #cbd8e9; padding:13px 15px; font:650 .92rem inherit; color:#344054; cursor:pointer; }
+    .answer:hover { border-color:#176bcf; color:#174479; }
+    .answer.correct { background:#ecfdf3; border-color:#33a467; color:#087443; }
+    .answer.wrong { background:#fff1f1; border-color:#ec7777; color:#a32121; }
+    .quiz-feedback { margin:16px 0 0; font-weight:750; color:#174479; min-height:1.7em; }
 
-    @media (max-width:850px) { .links { display:none; } .hero { min-height:680px; } .intro-grid,.learn-grid,.video-layout { grid-template-columns:1fr; gap:42px; } .brain-visual { min-height:320px; } .uses { grid-template-columns:repeat(2,1fr); } .types { grid-template-columns:1fr; gap:20px; } .type,.type:first-child { border-left:0; border-top:1px solid var(--line); padding:22px 0 0; } .type:first-child { border-top:0; padding-top:0; } }
-    @media (max-width:560px) { .wrap { width:min(100% - 30px, 1120px); } nav { height:70px; } .hero-content { padding:62px 0; } h1 { font-size:3.25rem; } .intro,.section { padding:73px 0; } .data-flow { grid-template-columns:1fr; gap:14px; } .arrow { transform:rotate(90deg); text-align:center; } .uses { grid-template-columns:1fr; } .use { min-height:auto; } .callout { padding:28px 23px; align-items:flex-start; } .footer-row { flex-direction:column; text-align:center; } }
+    @media (max-width:850px) { .links { display:none; } .hero { min-height:680px; } .intro-grid,.learn-grid,.video-layout { grid-template-columns:1fr; gap:42px; } .brain-visual { min-height:320px; } .uses { grid-template-columns:repeat(2,1fr); } .types { grid-template-columns:1fr; gap:20px; } .type,.type:first-child { border-left:0; border-top:1px solid var(--line); padding:22px 0 0; } .type:first-child { border-top:0; padding-top:0; } .try-grid,.resource-grid { grid-template-columns:1fr; } }
+    @media (max-width:560px) { .wrap { width:min(100% - 30px, 1120px); } nav { height:70px; } .hero-content { padding:62px 0; } h1 { font-size:3.25rem; } .intro,.section { padding:73px 0; } .data-flow,.simulation { grid-template-columns:1fr; gap:14px; } .arrow,.sim-arrow { transform:rotate(90deg); text-align:center; } .uses { grid-template-columns:1fr; } .use { min-height:auto; } .callout { padding:28px 23px; align-items:flex-start; } .footer-row { flex-direction:column; text-align:center; } .simulator { padding:22px; } .simulator-head { align-items:start; flex-direction:column; } }
   </style>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
   <header class="hero" id="home">
     <nav class="wrap" aria-label="Primary navigation">
       <a class="brand" href="#home">AI <span>/</span> Explained</a>
@@ -158,8 +197,14 @@
           </div>
         </div>
         <div class="data-flow" aria-label="Diagram showing data becoming a model and then a prediction">
-          <div class="flow-unit"><span class="flow-icon">▦</span><strong>1. Data</strong><small>Examples: photos, text, voice, numbers</small></div><span class="arrow">→</span><div class="flow-unit"><span class="flow-icon">◌</span><strong>2. Model</strong><small>Finds patterns by using algorithms</small></div><span class="arrow">→</span><div class="flow-unit"><span class="flow-icon">✦</span><strong>3. Result</strong><small>A helpful prediction, answer, or action</small></div>
+          <div class="flow-unit"><svg class="flow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg><strong>1. Data</strong><small>Examples: photos, text, voice, numbers</small></div><span class="arrow">→</span><div class="flow-unit"><svg class="flow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4M8 13l8 4"/></svg><strong>2. Model</strong><small>Finds patterns by using algorithms</small></div><span class="arrow">→</span><div class="flow-unit"><svg class="flow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg><strong>3. Result</strong><small>A helpful prediction, answer, or action</small></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="try-simulator">
+      <div class="wrap"><span class="eyebrow">Try it — Interactive AI simulator</span><h2>Choose a real-world AI task.</h2><p class="lead">Click a scenario to see the kind of data an AI system studies, the pattern it looks for, and the result it can give. This is a simplified model, but it shows the core idea.</p>
+        <div class="simulator"><div class="simulator-head"><h3 id="scenario-title">Spam filter</h3><div class="scenario-buttons"><button class="scenario active" data-scenario="spam">Spam filter</button><button class="scenario" data-scenario="movie">Movie recommendation</button><button class="scenario" data-scenario="scan">Medical scan</button></div></div><div class="simulation"><div class="sim-box"><b>Input data</b><p id="sim-data">Past emails marked “spam” or “not spam.”</p></div><span class="sim-arrow">→</span><div class="sim-box"><b>Pattern it learns</b><p id="sim-pattern">Suspicious links, repeated words, and unusual senders.</p></div><span class="sim-arrow">→</span><div class="sim-box"><b>Helpful result</b><p id="sim-result">Flags a new email for review or moves it to spam.</p></div></div></div>
       </div>
     </section>
 
@@ -201,17 +246,61 @@
     </section>
 
     <section class="section tint" id="types">
-      <div class="wrap"><span class="eyebrow">06 — Types of AI</span><h2>Different AI tools do different jobs.</h2><p class="lead">“AI” is a big umbrella term. Here are three useful ways to understand it.</p><div class="types"><article class="type"><span class="number">01</span><h3>Narrow AI</h3><p>Designed for a specific task, such as translating language, recognising a face, or recommending a video. Nearly all AI we use today is narrow AI.</p></article><article class="type"><span class="number">02</span><h3>Generative AI</h3><p>Creates new content such as words, pictures, music, or code based on patterns learned from lots of examples.</p></article><article class="type"><span class="number">03</span><h3>Machine learning</h3><p>A method that lets a system improve at a task by learning from data rather than following every rule written by a person.</p></article></div></div>
+      <div class="wrap"><span class="eyebrow">06 — Core AI concepts</span><h2>AI is an umbrella, not one single thing.</h2><p class="lead">These ideas fit together. This simplified map helps you understand both what AI does and one way it can learn.</p><div class="concept-map" aria-label="Artificial Intelligence contains Machine Learning, which contains Deep Learning, which powers many Generative AI tools"><div class="concept"><strong>Artificial Intelligence</strong><small>Technology that performs useful tasks that usually need human-like judgement.</small></div><span class="concept-arrow">→</span><div class="concept"><strong>Machine Learning</strong><small>A way for AI to learn patterns from examples and data.</small></div><span class="concept-arrow">→</span><div class="concept"><strong>Deep Learning</strong><small>A machine-learning approach using layers of artificial neural networks.</small></div><span class="concept-arrow">→</span><div class="concept"><strong>Generative AI</strong><small>Modern systems that can create text, images, sound, and more.</small></div></div><div class="types"><article class="type"><span class="number">01</span><h3>Narrow AI</h3><p>Designed for a specific task, such as translating language, recognising a face, or recommending a video. Nearly all AI we use today is narrow AI.</p></article><article class="type"><span class="number">02</span><h3>Generative AI</h3><p>Creates new content such as words, pictures, music, or code based on patterns learned from lots of examples.</p></article><article class="type"><span class="number">03</span><h3>Machine learning</h3><p>A method that lets a system improve at a task by learning from data rather than following every rule written by a person.</p></article></div></div>
     </section>
 
     <section class="section" id="future">
       <div class="wrap"><span class="eyebrow">07 — Benefits, limits & future</span><h2>The best future for AI includes people.</h2><p class="lead">AI can save time, help people find patterns in huge amounts of information, and open new creative possibilities. It also has limits: it can make mistakes, repeat unfair patterns found in data, or sound confident when it is wrong.</p><div class="callout"><div class="callout-mark">“</div><p>Use AI with curiosity and care. Check important facts, protect personal information, and remember that people are responsible for how technology is used.</p></div></div>
     </section>
 
+    <section class="section tint" id="try-prompts"><div class="wrap"><span class="eyebrow">07.5 — Try it yourself</span><h2>Practise asking clear, safe questions.</h2><p class="lead">Use these prompts in an AI tool with a parent, teacher, or trusted adult. Never share private details such as your full name, address, passwords, school login, or phone number.</p><div class="try-grid"><article class="prompt"><h3>Learn a topic</h3><code>Explain photosynthesis to a 12-year-old using a simple example. Then ask me one question to check my understanding.</code><button class="copy-button" data-copy="Explain photosynthesis to a 12-year-old using a simple example. Then ask me one question to check my understanding.">Copy prompt</button></article><article class="prompt"><h3>Plan a project</h3><code>Help me make a 5-step plan for a science project about recycling. Keep each step short and practical.</code><button class="copy-button" data-copy="Help me make a 5-step plan for a science project about recycling. Keep each step short and practical.">Copy prompt</button></article><article class="prompt"><h3>Check information</h3><code>Give me three reliable sources I can use to learn about volcanoes. Explain why each source is trustworthy.</code><button class="copy-button" data-copy="Give me three reliable sources I can use to learn about volcanoes. Explain why each source is trustworthy.">Copy prompt</button></article></div></div></section>
+
+    <section class="section" id="quiz"><div class="wrap"><span class="eyebrow">08 — Quick challenge</span><h2>Spot the AI.</h2><p class="lead">Pick the best answer. There are no marks—this is just a quick way to check what you learned.</p><div class="quiz"><div class="question"><h3 id="quiz-question">Which example is most likely using AI?</h3><div class="answers" id="answers"></div><p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p></div></div></div></section>
+
     <section class="section tint" id="faq">
       <div class="wrap"><span class="eyebrow">08 — Quick questions</span><h2>Frequently asked questions.</h2><div class="faq"><details><summary>Is AI the same as a robot?</summary><p>No. A robot is a physical machine. AI is software that can be used inside a robot, a phone app, a website, or many other tools.</p></details><details><summary>Can AI replace human thinking?</summary><p>AI can help with particular tasks, but people provide goals, values, context, creativity, and responsibility. It is best used as a tool to support people.</p></details><details><summary>Can AI make mistakes?</summary><p>Yes. AI can misunderstand a question, use incomplete patterns, or give an incorrect answer. Always double-check important information with reliable sources.</p></details><details><summary>How can a student learn about AI?</summary><p>Start by asking questions, trying beginner-safe tools with adult guidance, learning basic digital skills, and practising how to check whether information is trustworthy.</p></details></div></div>
     </section>
 
+    <section class="section" id="learn-more"><div class="wrap"><span class="eyebrow">09 — Keep learning</span><h2>Where to go next.</h2><p class="lead">After this guide, use trusted learning resources to go deeper at your own pace.</p><div class="resource-grid"><a class="resource" href="https://www.elementsofai.com/" target="_blank" rel="noopener"><span>Free course</span><h3>Elements of AI</h3><p>A free, beginner-friendly introduction from MinnaLearn and the University of Helsinki.</p></a><a class="resource" href="https://ai.google/learn-ai-skills/" target="_blank" rel="noopener"><span>Official learning hub</span><h3>Google AI learning</h3><p>Short courses and resources for understanding AI concepts and practical skills.</p></a><a class="resource" href="https://www.helloworld.cc/" target="_blank" rel="noopener"><span>Explore coding</span><h3>Hello World</h3><p>Friendly beginner coding lessons that can help you understand how digital tools are built.</p></a></div></div></section>
+
     <section class="end" id="contact"><div class="wrap"><span class="eyebrow">Keep exploring</span><h2>AI is a powerful idea—and you can understand it.</h2><p>Start with curiosity. Ask good questions. Learn how the technology works. Then use it responsibly to make something useful.</p><a class="button primary" href="#home">Back to the top ↑</a></div></section>
   </main>
-  <footer><div class="wrap footer-row"><div>© 2026 AI Explained. Built for curious learners.</div><div class="social"><a href="#home" aria-label="Home">Home</a><a href="#faq
+  <footer><div class="wrap footer-row"><div>© 2026 AI Explained. Built for curious learners.</div><div class="social"><a href="#home" aria-label="Home">Home</a><a href="#faq">FAQ</a><a href="#learn-more">Learn more</a><a href="#contact">Contact</a></div></div></footer>
+  <script>
+    const scenarios = {
+      spam: { title: 'Spam filter', data: 'Past emails marked “spam” or “not spam.”', pattern: 'Suspicious links, repeated words, and unusual senders.', result: 'Flags a new email for review or moves it to spam.' },
+      movie: { title: 'Movie recommendation', data: 'Ratings, watch history, and choices from many viewers.', pattern: 'People with similar tastes often enjoy similar movies.', result: 'Suggests a film you may want to watch next.' },
+      scan: { title: 'Medical scan', data: 'Many medical images, carefully labelled by qualified experts.', pattern: 'Image details that may need a closer look.', result: 'Highlights an area for a trained professional to review—not a final diagnosis.' }
+    };
+    document.querySelectorAll('.scenario').forEach(button => button.addEventListener('click', () => {
+      const item = scenarios[button.dataset.scenario];
+      document.querySelectorAll('.scenario').forEach(b => b.classList.toggle('active', b === button));
+      document.querySelector('#scenario-title').textContent = item.title;
+      document.querySelector('#sim-data').textContent = item.data;
+      document.querySelector('#sim-pattern').textContent = item.pattern;
+      document.querySelector('#sim-result').textContent = item.result;
+    }));
+    const questions = [
+      { q: 'Which example is most likely using AI?', a: ['A paper calendar on a wall', 'A map app predicting traffic', 'A light switch turning on'], correct: 1, why: 'Correct! Map apps can use data and patterns to predict traffic.' },
+      { q: 'What is a good rule when using AI for schoolwork?', a: ['Copy every answer without reading it', 'Share your password so it knows you', 'Check important facts with reliable sources'], correct: 2, why: 'Correct! AI can make mistakes, so checking facts is important.' },
+      { q: 'What is machine learning?', a: ['A way for AI to learn from examples and data', 'A robot that looks like a person', 'A type of computer screen'], correct: 0, why: 'Correct! Machine learning helps a system discover patterns in data.' }
+    ];
+    let questionIndex = 0;
+    function showQuestion() {
+      const current = questions[questionIndex]; const answers = document.querySelector('#answers');
+      document.querySelector('#quiz-question').textContent = `Question ${questionIndex + 1} of ${questions.length}: ${current.q}`;
+      document.querySelector('#quiz-feedback').textContent = ''; answers.innerHTML = '';
+      current.a.forEach((answer, index) => { const button = document.createElement('button'); button.className = 'answer'; button.textContent = answer; button.addEventListener('click', () => answerQuestion(button, index)); answers.appendChild(button); });
+    }
+    function answerQuestion(button, answer) {
+      const current = questions[questionIndex]; document.querySelectorAll('.answer').forEach(b => b.disabled = true);
+      button.classList.add(answer === current.correct ? 'correct' : 'wrong');
+      document.querySelector('#quiz-feedback').textContent = answer === current.correct ? current.why : `Not quite. ${current.why}`;
+      setTimeout(() => { questionIndex = (questionIndex + 1) % questions.length; showQuestion(); }, 2600);
+    }
+    showQuestion();
+    document.querySelectorAll('.copy-button').forEach(button => button.addEventListener('click', async () => { try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = 'Copied!'; setTimeout(() => button.textContent = 'Copy prompt', 1600); } catch { button.textContent = 'Select the text to copy'; } }));
+    const progress = document.querySelector('#progress'); window.addEventListener('scroll', () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.width = `${max ? (scrollY / max) * 100 : 0}%`; }, { passive: true });
+  </script>
+</body>
+</html>
